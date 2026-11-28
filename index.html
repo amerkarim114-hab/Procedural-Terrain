@@ -240,7 +240,7 @@ if(renderer){
   renderer.setClearColor(0x05080c,1);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x0a1520, 0.045);
+  scene.fog = new THREE.FogExp2(0x0a1520, 0.022);
   const camera = new THREE.PerspectiveCamera(48, innerWidth/innerHeight, 0.05, 200);
   camera.position.set(3.2, 2.3, 3.6);
   const controls = new OrbitControls(camera, canvas);
@@ -249,8 +249,8 @@ if(renderer){
   controls.maxPolarAngle = Math.PI*0.495;
   controls.autoRotate = true; controls.autoRotateSpeed = .35;
 
-  scene.add(new THREE.AmbientLight(0xffffff, .55));
-  const sun = new THREE.DirectionalLight(0xfff2d0, 1.5); sun.position.set(4,6,3); scene.add(sun);
+  scene.add(new THREE.AmbientLight(0xffffff, .42));
+  const sun = new THREE.DirectionalLight(0xfff2d0, 2.0); sun.position.set(4,6,3); scene.add(sun);
   const sky = new THREE.DirectionalLight(0x88c4ff, .55); sky.position.set(-4,3,-4); scene.add(sky);
 
   const SIZE = 4, SEG = 190;
@@ -297,9 +297,9 @@ if(renderer){
       // colour by height and slope
       const rel = (h - state.sea);
       if(rel < 0.02) col.copy(cSand);
-      else if(rel < 0.16) col.copy(cSand).lerp(cGrass, (rel-0.02)/0.14);
-      else if(rel < 0.42) col.copy(cGrass).lerp(cRock, (rel-0.16)/0.26);
-      else col.copy(cRock).lerp(cSnow, Math.min(1, (rel-0.42)/0.22));
+      else if(rel < 0.10) col.copy(cSand).lerp(cGrass, (rel-0.02)/0.08);
+      else if(rel < 0.26) col.copy(cGrass).lerp(cRock, (rel-0.10)/0.16);
+      else col.copy(cRock).lerp(cSnow, Math.min(1, (rel-0.26)/0.10));
       const shade = 0.86 + 0.14*Math.min(1, h);
       colors[i*3] = col.r*shade; colors[i*3+1] = col.g*shade; colors[i*3+2] = col.b*shade;
     }
